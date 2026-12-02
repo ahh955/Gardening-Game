@@ -1,0 +1,3 @@
+let ctx=null,muted=false;
+export function toggleMute(){muted=!muted;return muted}
+export function playSound(kind){if(muted)return;try{ctx??=new AudioContext();const now=ctx.currentTime;const notes={plant:[440,.08],water:[660,.13],harvest:[880,.18],coin:[1040,.12],day:[523,.24]};const[f,d]=notes[kind]||notes.plant;const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='water'?'sine':'triangle';o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*1.35,now+d);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+d);o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+d+.02)}catch{}}
